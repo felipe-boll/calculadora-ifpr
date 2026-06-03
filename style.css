@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0c080a;
+    background-image: url('TengenUzui.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.calculator {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(18, 14, 30, 0.78);
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.9),
+        0 0 35px rgba(255, 215, 0, 0.3),
+        0 0 60px rgba(120, 60, 200, 0.2),
+        inset 0 1px 0 rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    width: 360px;
+    z-index: 1;
+    position: relative;
+}
+
+/* Linha roxa decorativa no topo da calculadora */
+.calculator::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #9b59b6, #cc00ff, #9b59b6, transparent);
+    border-radius: 2px;
+}
+
+/* Cantos decorativos dourados */
+.calculator::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 18px;
+    border: 1px solid rgba(120, 60, 200, 0.2);
+    pointer-events: none;
+}
+
+.display {
+    width: 100%;
+    height: 80px;
+    background: rgba(8, 5, 18, 0.92);
+    border: 1px solid rgba(255, 204, 0, 0.5);
+    border-top: 1px solid rgba(180, 100, 255, 0.4);
+    outline: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 2.2rem;
+    color: #fff;
+    text-align: right;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-shadow: 0 0 15px #ffcc00, 0 0 5px #ffaa00;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.6), inset 0 0 20px rgba(120, 60, 200, 0.08);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.07);
+    color: #f3f4f6;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Reflexo sutil nos botões numéricos */
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+    border-radius: 12px 12px 0 0;
+    pointer-events: none;
+}
+
+button:hover {
+    background: rgba(120, 60, 200, 0.25);
+    border-color: rgba(180, 100, 255, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(120, 60, 200, 0.3), 0 0 8px rgba(255, 215, 0, 0.15);
+}
+
+button:active {
+    transform: translateY(0);
+    background: rgba(120, 60, 200, 0.35);
+}
+
+/* Operadores — dourado vivo com toque roxo no hover */
+.btn-op {
+    color: #ffcc00;
+    background: rgba(255, 204, 0, 0.08);
+    border-color: rgba(255, 204, 0, 0.2);
+    text-shadow: 0 0 8px rgba(255, 204, 0, 0.6);
+}
+
+.btn-op:hover {
+    background: rgba(255, 204, 0, 0.18);
+    border-color: rgba(255, 204, 0, 0.5);
+    box-shadow: 0 6px 15px rgba(255, 204, 0, 0.25), 0 0 8px rgba(180, 100, 255, 0.2);
+}
+
+/* Botão C — fúcsia/roxo vibrante */
+.btn-clear {
+    color: #cc44ff;
+    background: rgba(180, 60, 255, 0.12);
+    border-color: rgba(180, 60, 255, 0.3);
+    text-shadow: 0 0 10px rgba(180, 60, 255, 0.7);
+}
+
+.btn-clear:hover {
+    background: rgba(180, 60, 255, 0.28);
+    border-color: rgba(180, 60, 255, 0.6);
+    box-shadow: 0 6px 15px rgba(180, 60, 255, 0.35);
+}
+
+/* Botão = — degradê dourado com brilho */
+.btn-equal {
+    grid-column: span 4;
+    background: linear-gradient(135deg, #b8860b, #ffcc00, #ffd700, #ffcc00, #b8860b);
+    background-size: 200% 100%;
+    color: #1a0a00;
+    font-weight: 800;
+    font-size: 1.6rem;
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    box-shadow: 0 4px 20px rgba(255, 210, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+    text-shadow: none;
+    animation: goldShimmer 3s ease infinite;
+}
+
+@keyframes goldShimmer {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.btn-equal:hover {
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.7), 0 0 10px rgba(180, 100, 255, 0.3);
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.btn-equal:active {
+    transform: translateY(0);
+}
+
+/* Separador decorativo roxo/dourado entre fileiras */
+.buttons > button:nth-child(5) {
+    border-top: 1px solid rgba(180, 100, 255, 0.15);
+}
+
+/* Assinatura extravagante */
+.signature {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    font-size: 1rem;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 2px;
+    color: #ffcc00;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.8), 0 0 20px rgba(180, 60, 255, 0.4), 0 2px 5px rgba(0,0,0,1);
+    user-select: none;
+}
+/* Botão backspace ⌫ */
+.btn-backspace {
+    color: #ffaa33;
+    background: rgba(255, 160, 30, 0.1);
+    border-color: rgba(255, 160, 30, 0.25);
+    text-shadow: 0 0 8px rgba(255, 160, 30, 0.6);
+    font-size: 1.4rem;
+}
+
+.btn-backspace:hover {
+    background: rgba(255, 160, 30, 0.22);
+    border-color: rgba(255, 160, 30, 0.5);
+    box-shadow: 0 6px 15px rgba(255, 160, 30, 0.3);
+}
+
+/* = agora ocupa 3 colunas (ao lado do ⌫) */
+.btn-equal {
+    grid-column: span 3;
+}
