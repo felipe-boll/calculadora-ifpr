@@ -13,12 +13,23 @@ function appendNumber(number) {
 function appendOperator(operator) {
     if (shouldResetDisplay) shouldResetDisplay = false;
     const lastChar = display.value.slice(-1);
-    
-    // Evita colocar múltiplos operadores seguidos
-    if (['+', '-', '*', '/', '**'].includes(lastChar) || display.value.slice(-2) === '**') {
+    if (['+', '-', '*', '/'].includes(lastChar) || display.value.slice(-2) === '**') {
         return;
     }
     display.value += operator;
+}
+
+// Ao clicar em "log", escreve "log" no display para o usuário completar
+// Exemplo de uso: 5log10 = log de 10 na base 5
+function appendLog() {
+    if (shouldResetDisplay) {
+        display.value = 'log';
+        shouldResetDisplay = false;
+        return;
+    }
+    // Não permite "log" logo após outro "log" ou sem número antes
+    if (display.value.endsWith('log')) return;
+    display.value += 'log';
 }
 
 function clearDisplay() {
@@ -39,18 +50,18 @@ function calculateRoot() {
     }
 }
 
-function calculateLog() {
-    try {
-        const currentVal = eval(display.value);
-        if (currentVal <= 0) {
-            display.value = "Erro (Inválido)";
-        } else {
-            display.value = Math.log10(currentVal);
-        }
-        shouldResetDisplay = true;
-    } catch {
-        display.value = 'Erro';
-    }
+function resolveLog(expression) {
+    return expression.replace(/(\d+\.?\d*)?log(\d+\.?\d*)/g, (match, base, valor) => {
+        const b = base ? parseFloat(base) : 10;
+        const v = parseFloat(valor);
+
+        if (b <= 0 || b === 1 || v <= 0) return 'NaN';
+
+        // log_b(v) = ln(v) / ln(b)
+        const result = Math.log(v) / Math.log(b);
+        // Coloca entre parênteses para não quebrar o eval com operações ao redor
+        return `(${result})`;
+    });
 }
 
 function appendPercentage() {
@@ -66,11 +77,22 @@ function appendPercentage() {
 
 function calculate() {
     try {
-        let result = eval(display.value);
+        let expression = display.value;
+
+        // Primeiro resolve todos os logaritmos da expressão
+        expression = resolveLog(expression);
+
+        if (expression.includes('NaN')) {
+            display.value = 'Erro (Log inválido)';
+            shouldResetDisplay = true;
+            return;
+        }
+
+        let result = eval(expression);
+
         if (result === Infinity || result === -Infinity) {
             display.value = "Erro (Div/0)";
         } else {
-            // Limita o resultado a 8 casas decimais se for um número quebrado longo
             display.value = Number(result.toFixed(8)).toString();
         }
         shouldResetDisplay = true;
@@ -79,14 +101,19 @@ function calculate() {
         shouldResetDisplay = true;
     }
 }
+
 function deleteLast() {
     if (shouldResetDisplay) return;
-    if (display.value.length <= 1 || display.value === 'Erro' || display.value.includes('Erro')) {
+    if (display.value.length <= 1 || display.value.includes('Erro')) {
         display.value = '0';
         return;
     }
-    display.value = display.value.slice(0, -1);
-    // Se apagar tudo, volta para 0
+    // Se termina com "log", apaga as 3 letras de uma vez
+    if (display.value.endsWith('log')) {
+        display.value = display.value.slice(0, -3);
+    } else {
+        display.value = display.value.slice(0, -1);
+    }
     if (display.value === '' || display.value === '-') {
         display.value = '0';
     }

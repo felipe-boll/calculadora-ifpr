@@ -200,22 +200,7 @@ button:active {
     text-shadow: 0 0 10px rgba(255, 204, 0, 0.8), 0 0 20px rgba(180, 60, 255, 0.4), 0 2px 5px rgba(0,0,0,1);
     user-select: none;
 }
-/* Botão backspace ⌫ */
-.btn-backspace {
-    color: #ffaa33;
-    background: rgba(255, 160, 30, 0.1);
-    border-color: rgba(255, 160, 30, 0.25);
-    text-shadow: 0 0 8px rgba(255, 160, 30, 0.6);
-    font-size: 1.4rem;
-}
 
-.btn-backspace:hover {
-    background: rgba(255, 160, 30, 0.22);
-    border-color: rgba(255, 160, 30, 0.5);
-    box-shadow: 0 6px 15px rgba(255, 160, 30, 0.3);
-}
-
-/* = agora ocupa 3 colunas (ao lado do ⌫) */
 .btn-equal {
     grid-column: span 3;
 }
